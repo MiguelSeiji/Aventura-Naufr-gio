@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura do Naufrágio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #001f3f, #004466);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-container {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 750px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.9);
+    }
+    h1 {
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    button {
+      background: #0074D9;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>🚢 Aventura do Naufrágio</h1>
+    <img id="image" src="" alt="Cena da aventura">
+    <p id="story"></p>
+    <div id="choices"></div>
+  </div>
+
+  <script>
+    const etapas = {
+      1: {
+        texto: "Um navio em que você viajava afunda durante uma tempestade. Você acorda em uma ilha deserta. O que faz primeiro?",
+        imagem: "https://gooutside.com.br/wp-content/uploads/sites/3/fckeditor/upload/image/ABRIL%202012/1502791_626759874036857_1495931561_o.jpg",
+        escolhas: [
+          { texto: "Procurar sobreviventes", proxima: 2 },
+          { texto: "Explorar a praia", proxima: 3 }
+        ]
+      },
+      2: {
+        texto: "Você encontra dois sobreviventes feridos. Deseja ajudá-los ou seguir sozinho?",
+        imagem: "https://gooutside.com.br/wp-content/uploads/sites/3/fckeditor/upload/image/ABRIL%202012/1502791_626759874036857_1495931561_o.jpg",
+        escolhas: [
+          { texto: "Ajudar os sobreviventes", proxima: 4 },
+          { texto: "Seguir sozinho", proxima: 5 }
+        ]
+      },
+      3: {
+        texto: "Na praia você encontra destroços do navio. Há uma caixa fechada e pedaços de madeira.",
+        imagem: "https://cdn.pixabay.com/photo/2017/01/09/12/00/rocky-beach-1966369_1280.jpg",
+        escolhas: [
+          { texto: "Abrir a caixa", proxima: 6 },
+          { texto: "Usar a madeira para fazer abrigo", proxima: 7 }
+        ]
+      },
+      4: {
+        texto: "Você cuida dos sobreviventes e eles se tornam aliados. Juntos, decidem procurar água doce.",
+        imagem: "https://www.guiadasemana.com.br/contentFiles/image/opt_w1920h650/2018/06/FEA/50926_shutterstock-628003538-alter-do-chao.jpg",
+        escolhas: [
+          { texto: "Seguir pela floresta", proxima: 8 },
+          { texto: "Seguir pela praia", proxima: 9 }
+        ]
+      },
+      5: {
+        texto: "Você decide seguir sozinho, mas a solidão começa a pesar. Após horas, encontra uma caverna.",
+        imagem: "https://elements-resized.envatousercontent.com/elements-video-cover-images/57b46a0e-8b29-4511-92be-8eebca2896a3/video_preview/video_preview_0000.jpg?w=1600&cf_fit=cover&q=85&format=auto&s=ed01302c538868dd537c013419dd2c6042228f7fb26795ecbe7dadce160e29e8",
+        escolhas: [
+          { texto: "Entrar na caverna", proxima: 10 },
+          { texto: "Ignorar a caverna", proxima: 11 }
+        ]
+      },
+      6: {
+        texto: "Na caixa você encontra mantimentos e um mapa da ilha!",
+        imagem: "https://www.correiodopovo.com.br/image/contentid/policy:1.372080:1674809840/image.png?f=2x1&q=0.9&w=768&$p$f$q$w=a8c665f",
+        escolhas: [
+          { texto: "Seguir o mapa", proxima: 12 },
+          { texto: "Guardar os mantimentos e descansar", proxima: 7 }
+        ]
+      },
+      7: {
+        texto: "Você constrói um abrigo simples que o protege do frio da noite. Isso aumenta suas chances de sobrevivência.",
+        imagem: "https://cearaselvagem.com/wp-content/uploads/2023/09/Default_make_a_shelter_made_with_straw_leaves_and_sticks_in_th_0.jpg",
+        escolhas: [
+          { texto: "Procurar água no dia seguinte", proxima: 8 }
+        ]
+      },
+      8: {
+        texto: "Na floresta você encontra um rio de água doce. Agora precisa decidir o que fazer.",
+        imagem: "https://static.vecteezy.com/ti/fotos-gratis/p1/1425390-rio-na-floresta-gratis-foto.jpg",
+        escolhas: [
+          { texto: "Beber e descansar", proxima: 9 },
+          { texto: "Seguir rio acima", proxima: 10 }
+        ]
+      },
+      9: {
+        texto: "Na praia você encontra restos de um bote destruído, mas com alguns materiais úteis.",
+        imagem: "https://s2-g1.glbimg.com/ojPTYDTD9-fPUgKhPa-9qcSpKK4=/0x0:854x480/1008x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2017/I/3/NgibjASHCArFqwl7OMmw/aparece-escuna-b-07-12-2017.jpeg",
+        escolhas: [
+          { texto: "Tentar consertar o bote", proxima: 11 },
+          { texto: "Levar materiais para o abrigo", proxima: 7 }
+        ]
+      },
+      10: {
+        texto: "Dentro da caverna você encontra morcegos e precisa sair correndo! Mas descobre uma passagem secreta para o outro lado da ilha.",
+        imagem: "https://aventurasnahistoria.com.br/wp-content/uploads/bizarro/cidade_perdida_turquia_5.jpg",
+        escolhas: [
+          { texto: "Seguir pela passagem", proxima: 12 },
+          { texto: "Voltar para a floresta", proxima: 8 }
+        ]
+      },
+      11: {
+        texto: "Você tenta consertar o bote, mas a maré o leva antes de terminar. Sem saída, você desmaia de cansaço. Fim da aventura...",
+        imagem: "https://conteudo.imguol.com.br/c/noticias/58/2024/07/25/navio-tanque-afundou-no-mar-das-filipinas-1721908761866_v2_900x506.jpg.webp",
+        escolhas: [
+          { texto: "Recomeçar", proxima: 1 }
+        ]
+      },
+      12: {
+        texto: "Você encontra uma cabana abandonada com suprimentos e um rádio quebrado. Após dias, consegue consertar e pedir socorro. Parabéns, você sobreviveu ao naufrágio!",
+        imagem: "https://p.turbosquid.com/ts-thumb/v4/BuVhOk/BW/1/jpg/1618642451/1920x1080/fit_q99/dba4c848c523706aa65f6cb1bdcc89bcea7e9f47/1.jpg",
+        escolhas: [
+          { texto: "Jogar novamente", proxima: 1 }
+        ]
+      }
+    };
+
+    function mostrarEtapa(numero) {
+      const etapa = etapas[numero];
+      const story = document.getElementById("story");
+      const choices = document.getElementById("choices");
+      const image = document.getElementById("image");
+
+      story.innerText = etapa.texto;
+      image.src = etapa.imagem;
+      choices.innerHTML = "";
+
+      etapa.escolhas.forEach(opcao => {
+        const btn = document.createElement("button");
+        btn.innerText = opcao.texto;
+        btn.onclick = () => mostrarEtapa(opcao.proxima);
+        choices.appendChild(btn);
+      });
+    }
+
+    // Início do jogo
+    mostrarEtapa(1);
+  </script>
+</body>
+</html>
